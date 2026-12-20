@@ -1,709 +1,148 @@
-# The Polymath Codex: Rarity, Odds & History
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Polymath Codex — Anatomy of a Rare Mind</title>
+  <title>Odds of Being a Polymath</title>
+  <!-- Load Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Cormorant Garamond, Inter, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0b0e14',
+            slateDeep: '#121722',
+            cardDark: '#161c29',
+            cardHover: '#1c2434',
+            gold: '#d4af37',
+            tealAccent: '#4fd1c5',
+            ivory: '#f1efe9',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --bg-primary: #0b0e14;
-      --bg-secondary: #121722;
-      --bg-card: #161c29;
-      --bg-card-hover: #1c2434;
-      --text-primary: #f1efe9;
-      --text-secondary: #a5aec0;
-      --text-muted: #6c768a;
-      --accent-gold: #d4af37;
-      --accent-gold-soft: rgba(212, 175, 55, 0.14);
-      --accent-teal: #4fd1c5;
-      --accent-teal-soft: rgba(79, 209, 197, 0.12);
-      --accent-rose: #e57373;
-      --border-subtle: rgba(241, 239, 233, 0.09);
-      --border-gold: rgba(212, 175, 55, 0.35);
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-      --radius-md: 12px;
-      --radius-lg: 18px;
-      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      line-height: 1.65;
+      background-color: #0b0e14;
+      color: #f1efe9;
     }
-
     body {
-      overflow-x: hidden;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.06), transparent 38%),
-        radial-gradient(circle at 85% 30%, rgba(79, 209, 197, 0.05), transparent 42%);
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 28%, rgba(79, 209, 197, 0.06), transparent 40%);
     }
-
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 14, 20, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0.9rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--accent-gold);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      color: var(--accent-gold);
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .brand-text {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    nav a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: var(--accent-gold);
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 3.5rem;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      border: 1px solid var(--border-gold);
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
-      font-weight: 600;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      margin-bottom: 1.25rem;
-    }
-
-    h1 span {
-      color: var(--accent-gold);
-      font-style: italic;
-    }
-
-    .hero-subtitle {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      max-width: 60ch;
-      margin-bottom: 2rem;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 1.5rem;
-    }
-
-    .stat-box .stat-val {
-      font-family: var(--font-mono);
-      font-size: 1.35rem;
-      font-weight: 500;
-      color: var(--accent-teal);
-    }
-
-    .stat-box .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
-    }
-
-    /* Astrolabe SVG Visual */
-    .hero-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .astrolabe-card {
-      width: 100%;
-      max-width: 390px;
-      aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at center, #182030 0%, #0e131d 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 0 60px rgba(212, 175, 55, 0.08), inset 0 0 40px rgba(0, 0, 0, 0.6);
-      position: relative;
-      padding: 1.5rem;
-    }
-
-    .astrolabe-svg {
-      width: 100%;
-      height: 100%;
-      animation: slowSpin 90s linear infinite;
-    }
-
-    .astrolabe-center {
-      position: absolute;
-      text-align: center;
-      pointer-events: none;
-      background: rgba(11, 14, 20, 0.82);
-      padding: 0.85rem 1.1rem;
-      border-radius: 50%;
-      border: 1px solid var(--border-subtle);
-    }
-
-    .astrolabe-center span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent-gold);
-      letter-spacing: 0.1em;
-    }
-
-    .astrolabe-center strong {
-      font-family: var(--font-serif);
-      font-size: 1.25rem;
-      font-weight: 600;
-    }
-
     @keyframes slowSpin {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-
-    /* Main Layout */
-    main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 1.5rem 5rem;
+    .spin-slow {
+      animation: slowSpin 90s linear infinite;
     }
-
-    section {
-      margin-top: 5rem;
-    }
-
-    .section-header {
-      margin-bottom: 2.25rem;
-      max-width: 72ch;
-    }
-
-    .section-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--accent-teal);
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      margin-bottom: 0.4rem;
-      display: block;
-    }
-
-    h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
-      font-weight: 600;
-      line-height: 1.18;
-      margin-bottom: 0.75rem;
-    }
-
-    .section-desc {
-      color: var(--text-secondary);
-      font-size: 1rem;
-    }
-
-    /* Cards & Grids */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 1.75rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-gold);
-      background: var(--bg-card-hover);
-    }
-
-    .card-badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: var(--accent-gold-soft);
-      color: var(--accent-gold);
-      margin-bottom: 1rem;
-    }
-
-    .card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.5rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-      color: var(--text-primary);
-    }
-
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-    }
-
-    /* Spectrum Comparison Table */
-    .table-wrapper {
-      overflow-x: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      min-width: 680px;
-    }
-
-    th {
-      background: rgba(255, 255, 255, 0.03);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      padding: 1.1rem 1.25rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    td {
-      padding: 1.15rem 1.25rem;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      vertical-align: top;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    td strong {
-      color: var(--text-primary);
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .mono-pill {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      color: var(--accent-teal);
-      background: var(--accent-teal-soft);
-      padding: 0.25rem 0.6rem;
-      border-radius: 6px;
-      white-space: nowrap;
-      display: inline-block;
-    }
-
-    /* Interactive Odds Calculator */
-    .calculator-panel {
-      background: linear-gradient(145deg, #151b28 0%, #101520 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2.25rem;
-      align-items: center;
-      box-shadow: var(--shadow-card);
-    }
-
-    .slider-group {
-      margin-bottom: 1.4rem;
-    }
-
-    .slider-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .slider-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.45rem;
-      font-size: 0.92rem;
-    }
-
-    .slider-header label {
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .slider-header span {
-      font-family: var(--font-mono);
-      color: var(--accent-gold);
-      font-size: 0.86rem;
-    }
-
     input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent-gold);
-      cursor: pointer;
-      height: 6px;
-      background: #252e42;
-      border-radius: 4px;
+      accent-color: #d4af37;
     }
-
-    .slider-hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-    }
-
-    .calc-output {
-      background: rgba(11, 14, 20, 0.75);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.75rem;
-      text-align: center;
-    }
-
-    .calc-output .out-label {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-    }
-
-    .calc-output .out-percent {
-      font-family: var(--font-mono);
-      font-size: 2.35rem;
-      font-weight: 500;
-      color: var(--accent-teal);
-      margin: 0.4rem 0;
-    }
-
-    .calc-output .out-ratio {
-      font-size: 0.98rem;
-      color: var(--text-primary);
-      margin-bottom: 1rem;
-    }
-
-    .calc-output .out-female {
-      border-top: 1px solid var(--border-subtle);
-      padding-top: 1rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .calc-output .out-female strong {
-      color: var(--accent-gold);
-      font-family: var(--font-mono);
-    }
-
-    /* Filterable Hall of Polymaths */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .filter-btn {
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--accent-gold);
-      color: var(--text-primary);
-    }
-
-    .filter-btn.active {
-      background: var(--accent-gold);
-      color: #0b0e14;
-      border-color: var(--accent-gold);
-      font-weight: 600;
-    }
-
-    .polymath-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .polymath-era {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--accent-teal);
-      margin-bottom: 0.35rem;
-    }
-
-    .polymath-domains {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin: 0.9rem 0 1rem;
-    }
-
-    .domain-tag {
-      font-size: 0.76rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .erasure-note {
-      margin-top: 1rem;
-      padding-top: 0.85rem;
-      border-top: 1px dashed var(--border-subtle);
-      font-size: 0.84rem;
-      color: var(--text-muted);
-    }
-
-    .erasure-note strong {
-      color: var(--accent-gold);
-      font-weight: 500;
-    }
-
-    /* Self-Assessment Quiz */
-    .quiz-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .quiz-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 0.9rem 0;
-      border-bottom: 1px solid var(--border-subtle);
-      cursor: pointer;
-    }
-
-    .quiz-item:last-of-type {
-      border-bottom: none;
-    }
-
-    .quiz-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 0.2rem;
-      accent-color: var(--accent-teal);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .quiz-result {
-      margin-top: 1.5rem;
-      padding: 1.25rem;
-      border-radius: var(--radius-md);
-      background: rgba(79, 209, 197, 0.08);
-      border: 1px solid rgba(79, 209, 197, 0.25);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .quiz-result h4 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      color: var(--accent-teal);
-    }
-
-    footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.86rem;
-    }
-
-    /* Responsive Breakpoints */
-    @media (max-width: 900px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 3rem;
-        text-align: left;
-      }
-
-      .hero-visual {
-        order: -1;
-      }
-
-      .astrolabe-card {
-        max-width: 280px;
-      }
-
-      .calculator-panel {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero-stats {
-        grid-template-columns: 1fr;
-        gap: 0.85rem;
-      }
-
-      nav {
-        gap: 0.85rem;
-      }
-
-      .card, .calculator-panel, .quiz-box {
-        padding: 1.35rem;
-      }
+    input[type="checkbox"] {
+      accent-color: #4fd1c5;
     }
   </style>
 </head>
-<body>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-gold/30 selection:text-ivory">
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <div class="brand-icon">Φ</div>
-        <span class="brand-text">The Polymath Codex</span>
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-ivory/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-full border border-gold flex items-center justify-center text-gold font-serif font-bold text-lg group-hover:bg-gold group-hover:text-obsidian transition-colors">
+          Φ
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-ivory">Odds of Being a Polymath</span>
+          <span class="text-[11px] font-sans text-slate-400 tracking-wide">Created by Nathaniel Mina</span>
+        </div>
       </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#definition">What Is a Polymath?</a>
-        <a href="#odds">The Odds &amp; Math</a>
-        <a href="#women">Women &amp; History</a>
-        <a href="#notables">Historical Figures</a>
-        <a href="#traits">Trait Check</a>
+
+      <nav class="flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-slate-300">
+        <a href="#traits-overview" class="hover:text-gold transition-colors">Traits</a>
+        <a href="#odds" class="hover:text-gold transition-colors">Odds &amp; Math</a>
+        <a href="#gender-odds" class="hover:text-gold transition-colors">Female vs. Male</a>
+        <a href="#history" class="hover:text-gold transition-colors">History</a>
+        <a href="#trait-check" class="hover:text-gold transition-colors">Trait Check</a>
+        <div class="flex items-center gap-2 pl-2 border-l border-ivory/15">
+          <a href="https://nate-mina.github.io/Polymath/" target="_blank" rel="noopener noreferrer"
+             class="px-3 py-1.5 rounded-full bg-gold text-obsidian font-semibold hover:bg-amber-300 transition-colors">
+            Polymath Exam
+          </a>
+          <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer"
+             class="px-3 py-1.5 rounded-full border border-tealAccent/50 text-tealAccent hover:bg-tealAccent/10 transition-colors">
+            Author's Portfolio
+          </a>
+        </div>
       </nav>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero" style="margin-top: 0;">
-    <div>
-      <div class="eyebrow">Cognitive Architecture &amp; Statistical Rarity</div>
-      <h1>Why True <span>Polymaths</span> Are Among the Rarest Minds on Earth</h1>
-      <p class="hero-subtitle">
-        From Ancient Greece’s <em>polymathēs</em> ("having learned much") to modern cross-disciplinary pioneers, explore what separates genuine polymathy from casual curiosity—and why the statistical odds are smaller than 1 in 10,000.
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-gold bg-gold/10 border border-gold/35 px-3.5 py-1.5 rounded-full">
+        <span>Cognitive Architecture &amp; Statistical Rarity</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight">
+        Why True <span class="text-gold italic">Polymaths</span> Are Among the Rarest Minds on Earth
+      </h1>
+
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+        From Ancient Greece’s <em>polymathēs</em> (“having learned much”) to modern cross-disciplinary pioneers, explore the exact traits of a polymath, the multiplicative odds of female versus male polymaths, and the historical figures who bridged unrelated worlds.
       </p>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <div class="stat-val">0.001% – 0.01%</div>
-          <div class="stat-label">Estimated Modern Polymath Rate</div>
+
+      <!-- Primary CTAs to User's Polymath Exam & Portfolio -->
+      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <a href="https://nate-mina.github.io/Polymath/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm sm:text-base shadow-lg shadow-gold/15 hover:bg-amber-300 transition-all">
+          <span>Take the Polymath Exam / Test</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </a>
+        <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cardDark border border-ivory/20 text-ivory font-medium text-sm sm:text-base hover:border-tealAccent hover:text-tealAccent transition-all">
+          <span>View My Portfolio</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+
+      <!-- Key Hero Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-ivory/10">
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-medium text-tealAccent">0.001% – 0.01%</div>
+          <div class="text-xs text-slate-400 mt-1">Modern Professional Polymath Rate</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-val">~1 in 20,000+</div>
-          <div class="stat-label">Female Polymath Odds (General Pop.)</div>
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-medium text-gold">~1 : 1 Parity</div>
+          <div class="text-xs text-slate-400 mt-1">Biological Capacity (Female vs. Male)</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-val">3+ Domains</div>
-          <div class="stat-label">Deep Mastery &amp; Original Synthesis</div>
+        <div>
+          <div class="font-mono text-xl sm:text-2xl font-medium text-tealAccent">3+ Domains</div>
+          <div class="text-xs text-slate-400 mt-1">Deep Mastery &amp; Original Synthesis</div>
         </div>
       </div>
     </div>
 
-    <div class="hero-visual">
-      <div class="astrolabe-card" aria-hidden="true">
-        <svg class="astrolabe-svg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Astrolabe Graphic -->
+    <div class="lg:col-span-5 flex justify-center">
+      <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-gold/40 bg-gradient-to-br from-slateDeep to-obsidian flex items-center justify-center p-6 shadow-2xl shadow-gold/10">
+        <svg class="w-full h-full spin-slow" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <circle cx="150" cy="150" r="138" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4"/>
           <circle cx="150" cy="150" r="112" stroke="#4fd1c5" stroke-opacity="0.3" stroke-width="1"/>
           <circle cx="150" cy="150" r="82" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
@@ -711,394 +150,550 @@
           <polygon points="150,282 264,84 36,84" stroke="#4fd1c5" stroke-opacity="0.28" stroke-width="1"/>
           <line x1="150" y1="8" x2="150" y2="292" stroke="#f1efe9" stroke-opacity="0.12" stroke-width="1"/>
           <line x1="8" y1="150" x2="292" y2="150" stroke="#f1efe9" stroke-opacity="0.12" stroke-width="1"/>
-          <circle cx="150" cy="38" r="4" fill="#d4af37"/>
-          <circle cx="247" cy="206" r="4" fill="#4fd1c5"/>
-          <circle cx="53" cy="206" r="4" fill="#d4af37"/>
+          <circle cx="150" cy="38" r="4.5" fill="#d4af37"/>
+          <circle cx="247" cy="206" r="4.5" fill="#4fd1c5"/>
+          <circle cx="53" cy="206" r="4.5" fill="#d4af37"/>
         </svg>
-        <div class="astrolabe-center">
-          <span>SYNTHESIS</span>
-          <strong>&lt; 0.01%</strong>
+        <div class="absolute text-center bg-obsidian/90 border border-ivory/15 rounded-full px-6 py-4 backdrop-blur-sm">
+          <span class="block font-mono text-[10px] tracking-[0.18em] text-gold uppercase">Synthesis</span>
+          <strong class="font-serif text-2xl font-semibold text-ivory">&lt; 0.01%</strong>
         </div>
       </div>
     </div>
   </section>
 
-  <main>
-    <!-- SECTION 1: WHAT IS A POLYMATH -->
-    <section id="definition">
-      <div class="section-header">
-        <span class="section-tag">01 / Definition &amp; Nuance</span>
-        <h2>What Actually Makes Someone a Polymath?</h2>
-        <p class="section-desc">
-          A polymath is not merely someone with many hobbies. True polymathy requires deep, verifiable mastery across unrelated disciplines—and the ability to fuse those domains together to create new insights.
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 pb-24">
+
+    <!-- Section 1: Traits of a Polymath -->
+    <section id="traits-overview">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-tealAccent">01 / Core Anatomy</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mt-2 mb-3">The Defining Traits of a Polymath</h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Being a polymath is not simply holding a long list of hobbies. It requires a rare combination of cognitive speed, paradoxical personality traits, and the discipline to turn curiosity into verifiable mastery.
         </p>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <span class="card-badge">Pillar I</span>
-          <h3>Depth Over Dabbling</h3>
-          <p>
-            Casual learners collect surface-level facts across subjects. A polymath invests thousands of deliberate hours into each domain, reaching top-tier competence or producing peer-recognized work in multiple arenas.
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 hover:border-gold/50 transition-all hover:-translate-y-1">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-gold/15 text-gold mb-4">Trait 01</span>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Depth Over Dabbling</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Casual learners skim surface facts. A polymath invests thousands of deliberate hours into each domain—producing peer-recognized work, credentials, or original breakthroughs in two or more distinct fields.
           </p>
         </div>
 
-        <div class="card">
-          <span class="card-badge">Pillar II</span>
-          <h3>Cross-Domain Synthesis</h3>
-          <p>
-            The hallmark of polymathic intelligence is mental transfer: applying principles from music theory to mathematics, or using botanical illustration to revolutionize entomology.
+        <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 hover:border-gold/50 transition-all hover:-translate-y-1">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-tealAccent/15 text-tealAccent mb-4">Trait 02</span>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Cross-Domain Synthesis</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Polymaths spot structural isomorphism—applying principles from music theory to mathematics, or pairing botanical illustration with experimental ecology to solve problems specialists miss.
           </p>
         </div>
 
-        <div class="card">
-          <span class="card-badge">Pillar III</span>
-          <h3>Polymath vs. Multipotentialite</h3>
-          <p>
-            <strong>Multipotentialites</strong> thrive on exploring many interests sequentially. <strong>Generalists</strong> hold broad working knowledge. <strong>Polymaths</strong> achieve rare, authoritative mastery in two or more distinct fields.
+        <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 hover:border-gold/50 transition-all hover:-translate-y-1">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-gold/15 text-gold mb-4">Trait 03</span>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Openness + Relentless Grit</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Psychologically rare: polymaths pair extreme <strong>Openness to Experience</strong> (wandering curiosity) with high <strong>Conscientiousness</strong> (the stamina to finish hard, multi-year projects).
+          </p>
+        </div>
+
+        <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 hover:border-gold/50 transition-all hover:-translate-y-1">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-tealAccent/15 text-tealAccent mb-4">Trait 04</span>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Rapid Systems Mapping</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Instead of memorizing isolated facts, they quickly decode the underlying “grammar” and first principles of a new discipline, shortening the time required to reach competence.
+          </p>
+        </div>
+
+        <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 hover:border-gold/50 transition-all hover:-translate-y-1">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-gold/15 text-gold mb-4">Trait 05</span>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Tolerance for Ambiguity</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            They remain comfortable operating as a beginner again after already mastering another field, turning ego-free curiosity into a competitive advantage.
+          </p>
+        </div>
+
+        <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 hover:border-gold/50 transition-all hover:-translate-y-1">
+          <span class="inline-block font-mono text-xs px-2.5 py-1 rounded-md bg-tealAccent/15 text-tealAccent mb-4">Trait 06</span>
+          <h3 class="font-serif text-2xl font-semibold mb-2">Tangible Output</h3>
+          <p class="text-slate-300 text-sm leading-relaxed">
+            Unlike pure multipotentialites who only explore sequentially, polymaths leave artifacts—research, software, compositions, inventions, art, or systems—across separate arenas.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: THE ODDS & WHY IT IS SO SMALL -->
+    <!-- Section 2: Probability & Interactive Rarity Simulator -->
     <section id="odds">
-      <div class="section-header">
-        <span class="section-tag">02 / Probability &amp; Multiplicative Rarity</span>
-        <h2>How Rare Is It? Breaking Down the Numbers</h2>
-        <p class="section-desc">
-          Because psychology has no clinical blood test or official global registry for polymathy, researchers estimate its prevalence by multiplying the probabilities of the rare cognitive, personality, and environmental traits required.
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-tealAccent">02 / Statistical Rarity</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mt-2 mb-3">How Rare Is It? The Multiplicative Math</h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Because no global registry tracks polymaths, researchers estimate prevalence by multiplying the probabilities of the cognitive, personality, and environmental bottlenecks required.
         </p>
       </div>
 
-      <div class="table-wrapper" style="margin-bottom: 2.5rem;">
-        <table>
+      <!-- Rarity Tiers Table -->
+      <div class="overflow-x-auto bg-cardDark border border-ivory/10 rounded-2xl mb-10">
+        <table class="w-full text-left min-w-[680px]">
           <thead>
-            <tr>
-              <th>Tier of Polymathy</th>
-              <th>Estimated Rate</th>
-              <th>Odds in Population</th>
-              <th>Defining Threshold</th>
+            <tr class="border-b border-ivory/10 bg-white/[0.02] font-mono text-xs uppercase tracking-wider text-gold">
+              <th class="px-6 py-4">Tier of Polymathy</th>
+              <th class="px-6 py-4">Estimated Rate</th>
+              <th class="px-6 py-4">Odds in Population</th>
+              <th class="px-6 py-4">Defining Threshold</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="divide-y divide-ivory/10 text-sm text-slate-300">
             <tr>
-              <td><strong>Historical / "Renaissance" Polymath</strong></td>
-              <td><span class="mono-pill">0.0001% – 0.001%</span></td>
-              <td>1 in 100,000 to 1,000,000</td>
-              <td>Original, lasting breakthroughs in 3 or more unrelated fields (e.g., Mary Somerville, Leonardo da Vinci).</td>
+              <td class="px-6 py-4 font-semibold text-ivory">Historical / “Renaissance” Polymath</td>
+              <td class="px-6 py-4"><span class="font-mono text-xs bg-tealAccent/15 text-tealAccent px-2.5 py-1 rounded">0.0001% – 0.001%</span></td>
+              <td class="px-6 py-4 font-mono text-ivory">1 in 100,000 – 1,000,000</td>
+              <td class="px-6 py-4">Original, lasting breakthroughs in 3+ unrelated fields (e.g., Leonardo da Vinci, Mary Somerville).</td>
             </tr>
             <tr>
-              <td><strong>Modern Professional Polymath</strong></td>
-              <td><span class="mono-pill">0.001% – 0.01%</span></td>
-              <td>1 in 10,000 to 100,000</td>
-              <td>Top-tier credentials, patents, or published work across 2+ distinct fields (e.g., practicing neurosurgeon &amp; concert pianist).</td>
+              <td class="px-6 py-4 font-semibold text-ivory">Modern Professional Polymath</td>
+              <td class="px-6 py-4"><span class="font-mono text-xs bg-tealAccent/15 text-tealAccent px-2.5 py-1 rounded">0.001% – 0.01%</span></td>
+              <td class="px-6 py-4 font-mono text-ivory">1 in 10,000 – 100,000</td>
+              <td class="px-6 py-4">Top-tier credentials, patents, or published work across 2+ distinct disciplines.</td>
             </tr>
             <tr>
-              <td><strong>Applied / Functional Polymath</strong></td>
-              <td><span class="mono-pill">0.1% – 0.5%</span></td>
-              <td>1 in 200 to 1,000</td>
-              <td>High professional competence across several disciplines synthesized in daily work, even without historic fame.</td>
+              <td class="px-6 py-4 font-semibold text-ivory">Applied / Functional Polymath</td>
+              <td class="px-6 py-4"><span class="font-mono text-xs bg-tealAccent/15 text-tealAccent px-2.5 py-1 rounded">0.1% – 0.5%</span></td>
+              <td class="px-6 py-4 font-mono text-ivory">1 in 200 – 1,000</td>
+              <td class="px-6 py-4">High professional competence across several domains synthesized daily without necessarily having fame.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="grid-3" style="margin-bottom: 2.5rem;">
-        <div class="card">
-          <span class="card-badge">Bottleneck 01</span>
-          <h3>Cognitive Bandwidth</h3>
-          <p>
-            Absorbing dense, unrelated symbolic systems (like differential calculus and classical composition) requires high fluid intelligence and rapid pattern recognition—already placing an individual in the top 1%–2%.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="card-badge">Bottleneck 02</span>
-          <h3>Paradoxical Personality</h3>
-          <p>
-            Polymaths must combine extreme <strong>Openness to Experience</strong> (wandering curiosity) with extreme <strong>Conscientiousness</strong> (relentless discipline to finish hard things)—two traits that rarely peak together.
-          </p>
-        </div>
-
-        <div class="card">
-          <span class="card-badge">Bottleneck 03</span>
-          <h3>The Time &amp; Specialization Trap</h3>
-          <p>
-            A human lifespan offers limited hours. Modern academia and corporate careers heavily penalize breadth, rewarding hyper-specialization while starving cross-disciplinary thinkers of funding and time.
-          </p>
-        </div>
-      </div>
-
-      <!-- Interactive Multiplicative Odds Simulator -->
-      <div class="calculator-panel">
-        <div>
-          <h3 style="font-family: var(--font-serif); font-size: 1.65rem; margin-bottom: 0.4rem;">Interactive Rarity Simulator</h3>
-          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1.5rem;">
-            Adjust the strictness of each independent requirement to see why multiplying several uncommon traits shrinks the final percentage to a tiny fraction.
-          </p>
-
-          <div class="slider-group">
-            <div class="slider-header">
-              <label for="iqSlider">1. Cognitive Speed &amp; Working Memory</label>
-              <span id="iqVal">Top 2%</span>
-            </div>
-            <input type="range" id="iqSlider" min="0.5" max="10" step="0.5" value="2" />
-            <div class="slider-hint">Ability to rapidly master complex, abstract frameworks</div>
+      <!-- Interactive Calculator -->
+      <div class="bg-gradient-to-br from-cardDark to-obsidian border border-gold/40 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center shadow-2xl">
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Interactive Rarity Simulator</h3>
+            <p class="text-slate-400 text-sm mt-1">Adjust each independent bottleneck to see why multiplying uncommon traits yields such tiny odds.</p>
           </div>
 
-          <div class="slider-group">
-            <div class="slider-header">
-              <label for="traitSlider">2. High Openness + High Grit Combo</label>
-              <span id="traitVal">Top 5%</span>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm">
+              <label for="iqSlider" class="font-medium text-ivory">1. Cognitive Speed &amp; Working Memory</label>
+              <span id="iqVal" class="font-mono text-gold">Top 2%</span>
             </div>
-            <input type="range" id="traitSlider" min="1" max="15" step="0.5" value="5" />
-            <div class="slider-hint">Insatiable curiosity paired with multi-year follow-through</div>
+            <input type="range" id="iqSlider" min="0.5" max="10" step="0.5" value="2" class="w-full cursor-pointer" />
+            <p class="text-xs text-slate-500">Speed of decoding abstract, unrelated symbolic systems</p>
           </div>
 
-          <div class="slider-group">
-            <div class="slider-header">
-              <label for="timeSlider">3. Time, Mentorship &amp; Resource Access</label>
-              <span id="timeVal">Top 5%</span>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm">
+              <label for="traitSlider" class="font-medium text-ivory">2. Extreme Openness + High Conscientiousness</label>
+              <span id="traitVal" class="font-mono text-gold">Top 5%</span>
             </div>
-            <input type="range" id="timeSlider" min="1" max="20" step="0.5" value="5" />
-            <div class="slider-hint">Freedom from survival constraints to study 2–3 fields deeply</div>
+            <input type="range" id="traitSlider" min="1" max="15" step="0.5" value="5" class="w-full cursor-pointer" />
+            <p class="text-xs text-slate-500">Wandering curiosity fused with multi-year discipline</p>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm">
+              <label for="timeSlider" class="font-medium text-ivory">3. Time, Resources &amp; Mentorship Access</label>
+              <span id="timeVal" class="font-mono text-gold">Top 5%</span>
+            </div>
+            <input type="range" id="timeSlider" min="1" max="20" step="0.5" value="5" class="w-full cursor-pointer" />
+            <p class="text-xs text-slate-500">Freedom from survival constraints to study multiple fields deeply</p>
           </div>
         </div>
 
-        <div class="calc-output" aria-live="polite">
-          <div class="out-label">Combined Population Probability</div>
-          <div class="out-percent" id="outPercent">0.0050%</div>
-          <div class="out-ratio" id="outRatio">Roughly <strong>1 in 20,000</strong> people</div>
-          <div class="out-female">
-            Estimated Female Share (~50% biological parity):<br />
-            <strong id="outFemale">0.0025% (1 in 40,000)</strong> of the total population
+        <div class="lg:col-span-5 bg-obsidian/80 border border-ivory/10 rounded-xl p-6 text-center space-y-3" aria-live="polite">
+          <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Combined Population Probability</div>
+          <div id="outPercent" class="font-mono text-4xl font-semibold text-tealAccent">0.0050%</div>
+          <div id="outRatio" class="text-sm text-ivory">Roughly <strong>1 in 20,000</strong> people</div>
+
+          <div class="pt-4 mt-4 border-t border-ivory/10 grid grid-cols-2 gap-3 text-left">
+            <div class="bg-cardDark rounded-lg p-3 border border-gold/25">
+              <div class="text-[11px] font-mono text-gold uppercase">Female Share</div>
+              <div id="outFemale" class="font-mono text-xs sm:text-sm text-ivory font-medium mt-1">0.0025%<br/>(1 in 40,000)</div>
+            </div>
+            <div class="bg-cardDark rounded-lg p-3 border border-tealAccent/25">
+              <div class="text-[11px] font-mono text-tealAccent uppercase">Male Share</div>
+              <div id="outMale" class="font-mono text-xs sm:text-sm text-ivory font-medium mt-1">0.0025%<br/>(1 in 40,000)</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: WOMEN & HISTORICAL ERASURE -->
-    <section id="women">
-      <div class="section-header">
-        <span class="section-tag">03 / Gender Parity vs. Historical Visibility</span>
-        <h2>How Rare Is It Specifically for a Woman?</h2>
-        <p class="section-desc">
-          Cognitively, women possess the exact same innate capacity for polymathy as men—putting female polymaths around <strong>0.0005% to 0.005%</strong> of the total population. Yet history books record far fewer women due to structural bottlenecks rather than biology.
+    <!-- Section 3: Female vs. Male Polymath Odds -->
+    <section id="gender-odds">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-tealAccent">03 / Gender Comparison</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mt-2 mb-3">Female vs. Male Polymath Odds</h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Biologically and cognitively, women and men possess virtually identical capacity for polymathy. The sharp gap in <em>recorded</em> history comes from structural gatekeeping—not innate odds.
         </p>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <span class="card-badge">Historical Barrier 01</span>
-          <h3>Institutional Gatekeeping</h3>
-          <p>
-            For centuries, women were legally barred from universities, royal scientific academies, anatomy labs, and guilds—forcing female polymaths to self-educate in secret or rely on private tutors.
-          </p>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Female Card -->
+        <div class="bg-cardDark border border-gold/35 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded bg-gold/15 text-gold">Female Polymaths</span>
+              <span class="font-mono text-xs text-slate-400">~50% of total population</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold mb-3">Innate Odds: ~1 in 20,000+ (total pop.)</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Within the female population alone, the probability mirrors men (~0.001% to 0.01% for modern professional polymaths). Within the total human population, that represents roughly 0.0005% to 0.005%.
+            </p>
+          </div>
+          <div class="space-y-2.5 pt-4 border-t border-ivory/10 text-xs sm:text-sm text-slate-300">
+            <div class="flex justify-between"><span>Historical Recognition Gap:</span><strong class="text-gold font-mono">Severe (Under-recorded)</strong></div>
+            <div class="flex justify-between"><span>Primary Bottlenecks:</span><span class="text-slate-200">University bans, Matilda Effect, single-label erasure</span></div>
+          </div>
         </div>
 
-        <div class="card">
-          <span class="card-badge">Historical Barrier 02</span>
-          <h3>The Matilda Effect</h3>
-          <p>
-            Named after suffragist Matilda Joslyn Gage, this bias describes how women’s scientific breakthroughs were routinely omitted, published anonymously, or credited to male husbands, brothers, or mentors.
-          </p>
+        <!-- Male Card -->
+        <div class="bg-cardDark border border-tealAccent/35 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider px-2.5 py-1 rounded bg-tealAccent/15 text-tealAccent">Male Polymaths</span>
+              <span class="font-mono text-xs text-slate-400">~50% of total population</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold mb-3">Innate Odds: ~1 in 20,000+ (total pop.)</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Within the male population alone, the probability is the same (~0.001% to 0.01%). Historically, men had far greater access to patronage, universities, publishing houses, and scientific societies.
+            </p>
+          </div>
+          <div class="space-y-2.5 pt-4 border-t border-ivory/10 text-xs sm:text-sm text-slate-300">
+            <div class="flex justify-between"><span>Historical Recognition Gap:</span><strong class="text-tealAccent font-mono">Favored by Institutions</strong></div>
+            <div class="flex justify-between"><span>Primary Bottlenecks:</span><span class="text-slate-200">Modern hyper-specialization &amp; time limits</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Bar Comparison -->
+      <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 sm:p-8 space-y-6">
+        <h4 class="font-serif text-xl font-semibold">Biological Capacity vs. Historical Textbook Visibility</h4>
+
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium">Estimated Innate Cognitive Capacity (Female vs. Male)</span>
+            <span class="font-mono text-slate-400">~50% / ~50%</span>
+          </div>
+          <div class="w-full h-4 rounded-full overflow-hidden flex bg-obsidian">
+            <div class="h-full bg-gold transition-all" style="width: 50%;" title="Female ~50%"></div>
+            <div class="h-full bg-tealAccent transition-all" style="width: 50%;" title="Male ~50%"></div>
+          </div>
         </div>
 
-        <div class="card">
-          <span class="card-badge">Historical Barrier 03</span>
-          <h3>Single-Label Reduction</h3>
-          <p>
-            Even when women achieved polymathic mastery, posterity often flattened them into a single trope—remembering Hedy Lamarr solely as a movie star, or Hildegard of Bingen only as a mystic.
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs sm:text-sm">
+            <span class="text-slate-200 font-medium">Historical Canon Visibility (Pre-20th Century Recorded Names)</span>
+            <span class="font-mono text-slate-400">~10–15% / ~85–90%</span>
+          </div>
+          <div class="w-full h-4 rounded-full overflow-hidden flex bg-obsidian">
+            <div class="h-full bg-gold transition-all" style="width: 14%;" title="Female ~14%"></div>
+            <div class="h-full bg-tealAccent transition-all" style="width: 86%;" title="Male ~86%"></div>
+          </div>
+          <p class="text-xs text-slate-400 pt-1">
+            Illustrative comparison reflecting how institutional exclusion and the Matilda Effect suppressed documented recognition of female polymaths for centuries.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 4: NOTABLE FEMALE POLYMATHS -->
-    <section id="notables">
-      <div class="section-header">
-        <span class="section-tag">04 / The Archive</span>
-        <h2>Notable Women Who Defied the Odds</h2>
-        <p class="section-desc">
-          Filter through centuries of women whose work spanned mathematics, art, physics, music, and engineering.
+    <!-- Section 4: Polymaths in History -->
+    <section id="history">
+      <div class="max-w-3xl mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-tealAccent">04 / The Archive</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mt-2 mb-3">Polymaths in History</h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Explore historical figures across eras and disciplines who proved that deep mastery in one field can fuel breakthroughs in another.
         </p>
       </div>
 
-      <div class="filter-bar" role="group" aria-label="Filter polymaths by era">
-        <button class="filter-btn active" data-filter="all">All Eras (6)</button>
-        <button class="filter-btn" data-filter="ancient">Antiquity &amp; Medieval</button>
-        <button class="filter-btn" data-filter="enlightenment">17th – 19th Century</button>
-        <button class="filter-btn" data-filter="modern">20th Century</button>
+      <!-- Filters -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-8" role="group" aria-label="Filter historical polymaths">
+        <button class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gold text-obsidian border border-gold transition-all" data-filter="all">All Figures (9)</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cardDark text-slate-300 border border-ivory/15 hover:border-gold transition-all" data-filter="female">Women</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cardDark text-slate-300 border border-ivory/15 hover:border-gold transition-all" data-filter="male">Men</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cardDark text-slate-300 border border-ivory/15 hover:border-gold transition-all" data-filter="ancient">Antiquity &amp; Medieval</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cardDark text-slate-300 border border-ivory/15 hover:border-gold transition-all" data-filter="renaissance">Renaissance – 19th C.</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-cardDark text-slate-300 border border-ivory/15 hover:border-gold transition-all" data-filter="modern">20th Century</button>
       </div>
 
-      <div class="grid-3" id="polymathGrid">
-        <article class="card polymath-card" data-era="ancient">
+      <div id="polymathGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Hypatia -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold/50 transition-all" data-gender="female" data-era="ancient">
           <div>
-            <div class="polymath-era">c. 350 – 415 CE • Alexandria</div>
-            <h3>Hypatia of Alexandria</h3>
-            <div class="polymath-domains">
-              <span class="domain-tag">Mathematics</span>
-              <span class="domain-tag">Astronomy</span>
-              <span class="domain-tag">Philosophy</span>
-              <span class="domain-tag">Instrumentation</span>
+            <div class="font-mono text-xs text-gold mb-1">c. 350 – 415 CE • Alexandria</div>
+            <h3 class="font-serif text-2xl font-semibold">Hypatia of Alexandria</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Mathematics</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Astronomy</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Philosophy</span>
             </div>
-            <p>
-              Head of the Neoplatonist school in Alexandria, she edited foundational texts on conic sections, taught astronomical mechanics, and constructed astrolabes and hydrometers.
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Head of the Neoplatonist school in Alexandria, she edited key works on conic sections, taught astronomical mechanics, and built astrolabes and hydrometers.
             </p>
           </div>
-          <div class="erasure-note">
-            <strong>Historical Note:</strong> Most of her original treatises were lost in the destruction of Alexandrian libraries, surviving only through letters from her students.
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-gold font-medium">Note:</strong> Most of her treatises were lost with the Alexandrian libraries, surviving through student letters.
           </div>
         </article>
 
-        <article class="card polymath-card" data-era="ancient">
+        <!-- Leonardo da Vinci -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-tealAccent/50 transition-all" data-gender="male" data-era="renaissance">
           <div>
-            <div class="polymath-era">1098 – 1179 • Germany</div>
-            <h3>Hildegard of Bingen</h3>
-            <div class="polymath-domains">
-              <span class="domain-tag">Music Composition</span>
-              <span class="domain-tag">Botany &amp; Medicine</span>
-              <span class="domain-tag">Theology</span>
-              <span class="domain-tag">Linguistics</span>
+            <div class="font-mono text-xs text-tealAccent mb-1">1452 – 1519 • Italy</div>
+            <h3 class="font-serif text-2xl font-semibold">Leonardo da Vinci</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Painting</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Anatomy</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Engineering</span>
             </div>
-            <p>
-              A German Benedictine abbess who composed one of the largest surviving repertoires of medieval monophonic chant, authored encyclopedias on natural medicine, and invented an artificial language (<em>Lingua Ignota</em>).
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Archetype of the Renaissance polymath, blending anatomical dissection, fluid dynamics, optics, and fine art into notebooks centuries ahead of his era.
             </p>
           </div>
-          <div class="erasure-note">
-            <strong>Historical Note:</strong> Long remembered mainly as a religious visionary before modern musicologists and historians revived her scientific and musical works.
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-tealAccent font-medium">Note:</strong> Enjoyed aristocratic patronage that allowed him to roam freely between art and engineering.
           </div>
         </article>
 
-        <article class="card polymath-card" data-era="enlightenment">
+        <!-- Hildegard of Bingen -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold/50 transition-all" data-gender="female" data-era="ancient">
           <div>
-            <div class="polymath-era">1647 – 1717 • Germany / Suriname</div>
-            <h3>Maria Sibylla Merian</h3>
-            <div class="polymath-domains">
-              <span class="domain-tag">Entomology</span>
-              <span class="domain-tag">Botany</span>
-              <span class="domain-tag">Scientific Illustration</span>
-              <span class="domain-tag">Ecology</span>
+            <div class="font-mono text-xs text-gold mb-1">1098 – 1179 • Germany</div>
+            <h3 class="font-serif text-2xl font-semibold">Hildegard of Bingen</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Music</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Medicine</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Linguistics</span>
             </div>
-            <p>
-              At age 52, she funded an expedition to South America to document insect metamorphosis directly on host plants, overturning the prevailing myth of spontaneous generation.
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Composed vast medieval chants, authored botanical and medical encyclopedias, and invented an artificial language (<em>Lingua Ignota</em>).
             </p>
           </div>
-          <div class="erasure-note">
-            <strong>Historical Note:</strong> Dismissed by some 19th-century male taxonomists as "merely a flower painter" despite pioneering ecological field observation.
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-gold font-medium">Note:</strong> Long remembered only as a mystic before historians restored her scientific and musical stature.
           </div>
         </article>
 
-        <article class="card polymath-card" data-era="enlightenment">
+        <!-- Ibn Sina (Avicenna) -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-tealAccent/50 transition-all" data-gender="male" data-era="ancient">
           <div>
-            <div class="polymath-era">1706 – 1749 • France</div>
-            <h3>Émilie du Châtelet</h3>
-            <div class="polymath-domains">
-              <span class="domain-tag">Physics</span>
-              <span class="domain-tag">Mathematics</span>
-              <span class="domain-tag">Metaphysics</span>
-              <span class="domain-tag">Linguistics</span>
+            <div class="font-mono text-xs text-tealAccent mb-1">980 – 1037 • Persia</div>
+            <h3 class="font-serif text-2xl font-semibold">Ibn Sina (Avicenna)</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Medicine</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Philosophy</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Astronomy</span>
             </div>
-            <p>
-              Translated and wrote a landmark commentary on Isaac Newton’s <em>Principia Mathematica</em> (still the standard French edition) and deduced the relationship between kinetic energy and velocity squared.
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Wrote <em>The Canon of Medicine</em>, a standard medical textbook across Europe and the Islamic world for 600 years, alongside treatises on physics and logic.
             </p>
           </div>
-          <div class="erasure-note">
-            <strong>Historical Note:</strong> Frequently overshadowed in popular biographies by her longtime partner Voltaire, despite matching or exceeding his scientific rigor.
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-tealAccent font-medium">Note:</strong> Credited with over 400 works spanning nearly every field of Golden Age knowledge.
           </div>
         </article>
 
-        <article class="card polymath-card" data-era="enlightenment">
+        <!-- Émilie du Châtelet -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold/50 transition-all" data-gender="female" data-era="renaissance">
           <div>
-            <div class="polymath-era">1780 – 1872 • Scotland</div>
-            <h3>Mary Somerville</h3>
-            <div class="polymath-domains">
-              <span class="domain-tag">Astronomy</span>
-              <span class="domain-tag">Mathematics</span>
-              <span class="domain-tag">Physical Geography</span>
-              <span class="domain-tag">Science Writing</span>
+            <div class="font-mono text-xs text-gold mb-1">1706 – 1749 • France</div>
+            <h3 class="font-serif text-2xl font-semibold">Émilie du Châtelet</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Physics</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Mathematics</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Linguistics</span>
             </div>
-            <p>
-              Synthesized astronomy, physics, chemistry, and geography into bestselling, rigorous works. A review of her 1834 book prompted William Whewell to coin the word <strong>"scientist"</strong> because "man of science" no longer fit.
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Translated and wrote a definitive commentary on Newton’s <em>Principia Mathematica</em> and correctly argued that kinetic energy scales with velocity squared.
             </p>
           </div>
-          <div class="erasure-note">
-            <strong>Historical Note:</strong> One of the first two women (alongside Caroline Herschel) admitted to the Royal Astronomical Society in 1835.
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-gold font-medium">Note:</strong> Often eclipsed in popular culture by her partner Voltaire despite her superior mathematical rigor.
           </div>
         </article>
 
-        <article class="card polymath-card" data-era="modern">
+        <!-- Mary Somerville -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold/50 transition-all" data-gender="female" data-era="renaissance">
           <div>
-            <div class="polymath-era">1914 – 2000 • Austria / USA</div>
-            <h3>Hedy Lamarr</h3>
-            <div class="polymath-domains">
-              <span class="domain-tag">Radio Engineering</span>
-              <span class="domain-tag">Film Acting</span>
-              <span class="domain-tag">Industrial Design</span>
+            <div class="font-mono text-xs text-gold mb-1">1780 – 1872 • Scotland</div>
+            <h3 class="font-serif text-2xl font-semibold">Mary Somerville</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Astronomy</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Geography</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Science Writing</span>
             </div>
-            <p>
-              Between starring in major Hollywood films, she worked in a home drafting studio and co-invented a frequency-hopping spread-spectrum system with composer George Antheil to prevent radio-controlled torpedoes from being jammed.
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Unified astronomy, physics, and geography in bestselling texts. Reviewing her book prompted William Whewell to coin the word <strong>“scientist.”</strong>
             </p>
           </div>
-          <div class="erasure-note">
-            <strong>Historical Note:</strong> Her patent principles became foundational to modern Wi-Fi, GPS, and Bluetooth, yet she received little recognition until late in life.
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-gold font-medium">Note:</strong> One of the first two women admitted to the Royal Astronomical Society in 1835.
+          </div>
+        </article>
+
+        <!-- Benjamin Franklin -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-tealAccent/50 transition-all" data-gender="male" data-era="renaissance">
+          <div>
+            <div class="font-mono text-xs text-tealAccent mb-1">1706 – 1790 • USA</div>
+            <h3 class="font-serif text-2xl font-semibold">Benjamin Franklin</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Physics</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Invention</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Diplomacy</span>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              A printer, physicist, inventor of the lightning rod and bifocals, musician (glass harmonica), civic architect, and key Founding Father diplomat.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-tealAccent font-medium">Note:</strong> Largely self-educated after age 10, demonstrating the power of deliberate polymathic reading.
+          </div>
+        </article>
+
+        <!-- Hedy Lamarr -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-gold/50 transition-all" data-gender="female" data-era="modern">
+          <div>
+            <div class="font-mono text-xs text-gold mb-1">1914 – 2000 • Austria / USA</div>
+            <h3 class="font-serif text-2xl font-semibold">Hedy Lamarr</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Radio Engineering</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Film Acting</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Design</span>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Co-invented frequency-hopping spread-spectrum technology—foundational to modern Wi-Fi, GPS, and Bluetooth—between starring in Hollywood films.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-gold font-medium">Note:</strong> Reduced to a single “movie star” label for decades before her patent received major recognition.
+          </div>
+        </article>
+
+        <!-- John von Neumann -->
+        <article class="polymath-card bg-cardDark border border-ivory/10 rounded-2xl p-6 flex flex-col justify-between hover:border-tealAccent/50 transition-all" data-gender="male" data-era="modern">
+          <div>
+            <div class="font-mono text-xs text-tealAccent mb-1">1903 – 1957 • Hungary / USA</div>
+            <h3 class="font-serif text-2xl font-semibold">John von Neumann</h3>
+            <div class="flex flex-wrap gap-1.5 my-3">
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Computer Science</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Game Theory</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-white/5 border border-ivory/10 text-slate-200">Quantum Physics</span>
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Made foundational contributions to modern computing architecture, quantum mechanics, economics, and mathematical logic in a single lifetime.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-dashed border-ivory/15 text-xs text-slate-400">
+            <strong class="text-tealAccent font-medium">Note:</strong> Widely regarded as possessing one of the fastest mental processing speeds of the 20th century.
           </div>
         </article>
       </div>
     </section>
 
-    <!-- SECTION 5: INTERACTIVE TRAIT CHECK -->
-    <section id="traits">
-      <div class="section-header">
-        <span class="section-tag">05 / Self-Reflection</span>
-        <h2>Do You Have Polymathic Tendencies?</h2>
-        <p class="section-desc">
-          Check the cognitive habits that resonate with how you learn and work to see where you sit on the generalist-to-polymath spectrum.
+    <!-- Section 5: Interactive Trait Check -->
+    <section id="trait-check">
+      <div class="max-w-3xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-tealAccent">05 / Self-Reflection</span>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold mt-2 mb-3">Quick Polymath Trait Check</h2>
+        <p class="text-slate-300 text-base sm:text-lg">
+          Check the cognitive habits that resonate with you—then head over to the full <a href="https://nate-mina.github.io/Polymath/" target="_blank" rel="noopener noreferrer" class="text-gold underline hover:text-amber-300">Polymath Exam / Test</a> for a deeper evaluation.
         </p>
       </div>
 
-      <div class="quiz-box">
-        <label class="quiz-item">
-          <input type="checkbox" class="poly-check" />
-          <span><strong>Cross-Pollination Instinct:</strong> You regularly solve problems in one field using metaphors, frameworks, or tools borrowed from a completely unrelated discipline.</span>
-        </label>
-        <label class="quiz-item">
-          <input type="checkbox" class="poly-check" />
-          <span><strong>Deep-Dive Stamina:</strong> When a new topic hooks you, you don't just skim articles—you study textbooks, build projects, or practice skills until you reach genuine proficiency.</span>
-        </label>
-        <label class="quiz-item">
-          <input type="checkbox" class="poly-check" />
-          <span><strong>Boredom with Narrow Silos:</strong> Staying inside a single hyper-specialized lane feels mentally claustrophobic once you have mastered its core rules.</span>
-        </label>
-        <label class="quiz-item">
-          <input type="checkbox" class="poly-check" />
-          <span><strong>Rapid Systems Mapping:</strong> You grasp the underlying structure or "grammar" of a new subject significantly faster than average peers.</span>
-        </label>
-        <label class="quiz-item">
-          <input type="checkbox" class="poly-check" />
-          <span><strong>Tangible Output Across Fields:</strong> You have produced real work (code, art, research, writing, music, or inventions) in at least two distinct domains.</span>
+      <div class="bg-cardDark border border-ivory/10 rounded-2xl p-6 sm:p-8 shadow-xl space-y-1">
+        <label class="flex items-start gap-3.5 py-4 border-b border-ivory/10 cursor-pointer group">
+          <input type="checkbox" class="poly-check w-5 h-5 mt-0.5 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-ivory transition-colors">
+            <strong class="text-ivory">Cross-Pollination Instinct:</strong> You regularly solve problems in one field using frameworks, metaphors, or tools borrowed from a completely unrelated discipline.
+          </span>
         </label>
 
-        <div class="quiz-result" aria-live="polite">
+        <label class="flex items-start gap-3.5 py-4 border-b border-ivory/10 cursor-pointer group">
+          <input type="checkbox" class="poly-check w-5 h-5 mt-0.5 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-ivory transition-colors">
+            <strong class="text-ivory">Deep-Dive Stamina:</strong> When a new topic hooks you, you go beyond skimming—studying textbooks, building projects, or practicing until you reach real proficiency.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3.5 py-4 border-b border-ivory/10 cursor-pointer group">
+          <input type="checkbox" class="poly-check w-5 h-5 mt-0.5 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-ivory transition-colors">
+            <strong class="text-ivory">Boredom with Narrow Silos:</strong> Staying inside one hyper-specialized lane feels mentally claustrophobic once you grasp its core rules.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3.5 py-4 border-b border-ivory/10 cursor-pointer group">
+          <input type="checkbox" class="poly-check w-5 h-5 mt-0.5 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-ivory transition-colors">
+            <strong class="text-ivory">Rapid Systems Mapping:</strong> You decode the underlying structure or “grammar” of a new subject noticeably faster than average peers.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3.5 py-4 cursor-pointer group">
+          <input type="checkbox" class="poly-check w-5 h-5 mt-0.5 rounded cursor-pointer flex-shrink-0" />
+          <span class="text-sm sm:text-base text-slate-200 group-hover:text-ivory transition-colors">
+            <strong class="text-ivory">Tangible Output Across Fields:</strong> You have produced real work (code, art, research, writing, music, or inventions) in at least two distinct domains.
+          </span>
+        </label>
+
+        <!-- Dynamic Evaluation Box -->
+        <div class="mt-6 p-5 rounded-xl bg-tealAccent/10 border border-tealAccent/30 flex flex-wrap items-center justify-between gap-4" aria-live="polite">
           <div>
-            <h4 id="quizTitle">Select traits above to evaluate</h4>
-            <p id="quizDesc" style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 0.25rem;">
-              Check any statements that accurately describe your learning style.
-            </p>
+            <h4 id="quizTitle" class="font-serif text-2xl font-semibold text-tealAccent">Select traits above to evaluate</h4>
+            <p id="quizDesc" class="text-slate-300 text-sm mt-0.5">Check any statements that accurately describe how you learn and create.</p>
           </div>
-          <span class="mono-pill" id="quizScore">0 / 5 Traits</span>
+          <div class="flex items-center gap-3">
+            <span id="quizScore" class="font-mono text-sm px-3 py-1.5 rounded-lg bg-obsidian border border-tealAccent/40 text-tealAccent">0 / 5 Traits</span>
+            <a href="https://nate-mina.github.io/Polymath/" target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-lg bg-gold text-obsidian font-semibold text-xs sm:text-sm hover:bg-amber-300 transition-colors">
+              Full Exam →
+            </a>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Bottom Callout for Portfolio & Polymath Exam -->
+    <section class="bg-gradient-to-r from-cardDark via-slateDeep to-cardDark border border-gold/30 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="font-mono text-xs uppercase tracking-widest text-gold">Continue Exploring</span>
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold">Test Your Mind &amp; Explore My Work</h3>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl">
+          Ready to measure your cross-disciplinary wiring? Take my interactive Polymath Exam or browse my projects and CV in my portfolio.
+        </p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="https://nate-mina.github.io/Polymath/" target="_blank" rel="noopener noreferrer"
+           class="px-5 py-3 rounded-xl bg-gold text-obsidian font-semibold text-sm hover:bg-amber-300 transition-colors">
+          Launch Polymath Exam
+        </a>
+        <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer"
+           class="px-5 py-3 rounded-xl border border-tealAccent/60 text-tealAccent font-medium text-sm hover:bg-tealAccent/10 transition-colors">
+          Visit Portfolio &amp; CV
+        </a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>The Polymath Codex &bull; Crafted to explore cross-disciplinary mastery, statistical rarity, and overlooked history.</p>
+  <footer class="border-t border-ivory/10 py-8 px-4 text-center text-xs sm:text-sm text-slate-400">
+    <p>
+      Odds of Being a Polymath &bull; Exploring cross-disciplinary mastery, statistical rarity, and overlooked history.
+    </p>
+    <div class="flex justify-center gap-6 mt-3">
+      <a href="https://nate-mina.github.io/Polymath/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">Polymath Exam</a>
+      <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" class="hover:text-tealAccent transition-colors">Portfolio &amp; CV</a>
+    </div>
   </footer>
 
   <script>
-    // 1. Multiplicative Odds Simulator
+    // 1. Interactive Multiplicative Odds Simulator
     const iqSlider = document.getElementById('iqSlider');
     const traitSlider = document.getElementById('traitSlider');
     const timeSlider = document.getElementById('timeSlider');
@@ -1110,6 +705,7 @@
     const outPercent = document.getElementById('outPercent');
     const outRatio = document.getElementById('outRatio');
     const outFemale = document.getElementById('outFemale');
+    const outMale = document.getElementById('outMale');
 
     function updateOdds() {
       const p1 = parseFloat(iqSlider.value);
@@ -1120,19 +716,20 @@
       traitVal.textContent = `Top ${p2}%`;
       timeVal.textContent = `Top ${p3}%`;
 
-      // Combined probability in percentage
       const combinedProb = (p1 / 100) * (p2 / 100) * (p3 / 100) * 100;
       const oneInN = Math.round(100 / combinedProb);
 
-      const femaleProb = combinedProb / 2;
-      const femaleOneInN = oneInN * 2;
+      const halfProb = combinedProb / 2;
+      const halfOneInN = oneInN * 2;
+      const formattedHalf = halfProb < 0.001 ? halfProb.toFixed(5) : halfProb.toFixed(4);
 
       outPercent.textContent = combinedProb < 0.001
         ? combinedProb.toFixed(5) + '%'
         : combinedProb.toFixed(4) + '%';
 
       outRatio.innerHTML = `Roughly <strong>1 in ${oneInN.toLocaleString()}</strong> people`;
-      outFemale.textContent = `${femaleProb < 0.001 ? femaleProb.toFixed(5) : femaleProb.toFixed(4)}% (1 in ${femaleOneInN.toLocaleString()})`;
+      outFemale.innerHTML = `${formattedHalf}%<br/>(1 in ${halfOneInN.toLocaleString()})`;
+      outMale.innerHTML = `${formattedHalf}%<br/>(1 in ${halfOneInN.toLocaleString()})`;
     }
 
     iqSlider.addEventListener('input', updateOdds);
@@ -1146,21 +743,25 @@
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-gold', 'text-obsidian', 'border-gold', 'font-semibold');
+          b.classList.add('bg-cardDark', 'text-slate-300', 'border-ivory/15', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-gold', 'text-obsidian', 'border-gold', 'font-semibold');
+        btn.classList.remove('bg-cardDark', 'text-slate-300', 'border-ivory/15', 'font-medium');
 
         const filter = btn.getAttribute('data-filter');
         polymathCards.forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-era') === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+          const match =
+            filter === 'all' ||
+            card.getAttribute('data-gender') === filter ||
+            card.getAttribute('data-era') === filter;
+          card.style.display = match ? 'flex' : 'none';
         });
       });
     });
 
-    // 3. Self-Reflection Trait Checker
+    // 3. Quick Trait Checker
     const checkboxes = document.querySelectorAll('.poly-check');
     const quizTitle = document.getElementById('quizTitle');
     const quizDesc = document.getElementById('quizDesc');
@@ -1172,16 +773,16 @@
 
       if (checkedCount === 0) {
         quizTitle.textContent = 'Select traits above to evaluate';
-        quizDesc.textContent = 'Check any statements that accurately describe your learning style.';
+        quizDesc.textContent = 'Check any statements that accurately describe how you learn and create.';
       } else if (checkedCount <= 2) {
         quizTitle.textContent = 'Curious Specialist / T-Shaped Learner';
         quizDesc.textContent = 'You enjoy exploring outside your primary lane while maintaining a grounded core focus.';
       } else if (checkedCount <= 4) {
         quizTitle.textContent = 'Multipotentialite / Emerging Polymath';
-        quizDesc.textContent = 'You possess strong cross-disciplinary wiring. Deepening deliberate mastery in 2–3 core arenas is your main lever.';
+        quizDesc.textContent = 'You have strong cross-disciplinary wiring. Deepening deliberate mastery in 2–3 core arenas is your main lever.';
       } else {
         quizTitle.textContent = 'Applied Polymath Profile';
-        quizDesc.textContent = 'You exhibit the rare combination of systems-level speed, relentless curiosity, and multi-domain execution.';
+        quizDesc.textContent = 'You exhibit the rare blend of systems-level speed, relentless curiosity, and multi-domain execution.';
       }
     }
 
@@ -1189,5 +790,3 @@
   </script>
 </body>
 </html>
-
-
